@@ -16,14 +16,18 @@ import java.util.ArrayList;
 @Service
 public class ProductoClientService {
     
-    @Value("${productos.service.url}")
+    @Value("${productos.service.url:http://localhost:8080}")
     private String productosServiceUrl;
     
-    private RestTemplate restTemplate = new RestTemplate();
+    private final RestTemplate restTemplate;
+    
+    public ProductoClientService(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
+    }
     
     public List<ProductoDTO> obtenerTodosLosProductos() {
         try {
-            String url = productosServiceUrl + "/api/v1/productos";
+            String url = productosServiceUrl + "/api/productos";
             ResponseEntity<List<ProductoDTO>> response = restTemplate.exchange(
                 url, 
                 HttpMethod.GET, 
